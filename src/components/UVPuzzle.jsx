@@ -1,11 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { playSuccessChime, playMechanicalClick } from '../logic/audioEngine.js';
-import { useLocalStorage } from '../hooks/useLocalStorage.js';
 
-export default function UVPuzzle({ isMuted = false }) {
+export default function UVPuzzle({ isMuted = false, isUnlocked, onUnlock }) {
   const [mousePos, setMousePos] = useState({ x: -1000, y: -1000 });
   const [enteredCode, setEnteredCode] = useState('');
-  const [isUnlocked, setIsUnlocked] = useLocalStorage('cryptique_uv_unlocked', false);
   const [errorShake, setErrorShake] = useState(false);
   const containerRef = useRef(null);
   const resetTimeoutRef = useRef(null);
@@ -41,7 +39,7 @@ export default function UVPuzzle({ isMuted = false }) {
 
     if (next.length === 4) {
       if (next === SECRET_CODE) {
-        setIsUnlocked(true);
+        onUnlock();
         playSuccessChime(isMuted);
       } else {
         clearTimeout(resetTimeoutRef.current);
@@ -64,7 +62,7 @@ export default function UVPuzzle({ isMuted = false }) {
   return (
     <div className="flex flex-col items-center gap-4">
       <div
-        className="relative w-80 h-72 sm:w-96 sm:h-80 bg-[#EFE5D3] border-4 border-[#543D2D] rounded-xl shadow-2xl cursor-crosshair overflow-hidden select-none"
+        className="relative w-[min(20rem,calc(100vw-2rem))] h-72 sm:w-96 sm:h-80 bg-[#EFE5D3] border-4 border-[#543D2D] rounded-xl shadow-2xl cursor-crosshair overflow-hidden select-none"
         onMouseMove={handleMouseMove}
         onTouchMove={handleTouchMove}
         ref={containerRef}
@@ -164,7 +162,7 @@ export default function UVPuzzle({ isMuted = false }) {
             "To Arthur — my partner across every sky and star. Our journey never truly ends as long as someone remembers the wonder."
           </p>
           <div className="mt-3 text-[11px] font-mono text-[#7ED957] uppercase tracking-wider">
-            ✦ All Secrets of the Archive Discovered ✦
+            ✦ Margaret’s Keepsake Recovered ✦
           </div>
         </div>
       )}

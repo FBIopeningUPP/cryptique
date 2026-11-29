@@ -40,7 +40,7 @@ a cozy little escape room you play in the browser. your uncle arthur left his at
 | 6 | torn postcard | drag the 3 torn scraps back together and read the stamp |
 | 7 | pendulum clock | set the hands to when the clock stopped |
 
-after all 7 you get into the sanctum, read arthur's scrapbook, get a certificate with your time on it (you can print it), and there's one last secret in the epilogue room with a uv flashlight.
+after all 7 you get into the sanctum, read arthur's scrapbook, get a certificate with your time on it (you can print it), and two bonus secrets in the epilogue: a UV flashlight cipher and a constellation-tracing challenge. Discover both for the final archive completion message.
 
 ## how it works
 
@@ -82,4 +82,8 @@ pushing to `main` deploys to github pages through `.github/workflows/deploy.yml`
 
 ## ai usage
 
-used ai to help fix bugs and clean things up at the end.
+AI was used as a coding and debugging assistant, not just for minor cleanup. The repository includes a Claude-associated branch with changes to the photo magnifier, clock, postcard jigsaw, puzzle data, mobile HUD, WebP asset conversion, GitHub Pages deployment, and documentation.
+
+ChatGPT also reviewed the repository and helped fix the production build, improve the constellation puzzle and epilogue completion, persist bonus progress, and update the documentation.
+
+AI-generated visual assets were also used in the game, including artwork used for the environment and puzzle illustrations. The exact amount of AI-generated versus manually edited artwork is not tracked.
