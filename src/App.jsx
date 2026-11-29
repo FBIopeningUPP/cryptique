@@ -223,6 +223,7 @@ export default function App() {
             setElapsedSeconds(0);
             setCurrentRoom('attic');
             writeStoredValue('cryptique_uv_unlocked', JSON.stringify(false));
+            writeStoredValue('cryptique_starmap_solved', JSON.stringify(false));
             setSelectedPuzzle(null);
             setIsSanctumOpen(false);
             setIsCurioOpen(false);

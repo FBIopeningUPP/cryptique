@@ -4,6 +4,7 @@ import StarMapPuzzle from './StarMapPuzzle.jsx';
 import { playMechanicalClick } from '../logic/audioEngine.js';
 import ScrapbookViewer from './reveal/ScrapbookViewer.jsx';
 import { asset } from '../assets.js';
+import { useLocalStorage } from '../hooks/useLocalStorage.js';
 import { useDialogAccessibility } from '../hooks/useDialogAccessibility.js';
 
 const SOUVENIRS = {
@@ -31,6 +32,8 @@ export default function ScrapbookRoom({ onReturn, isMuted = false }) {
   const [activeSouvenir, setActiveSouvenir] = useState(null);
   const [isAlbumOpen, setIsAlbumOpen] = useState(false);
   const [isStarMapOpen, setIsStarMapOpen] = useState(false);
+  const [starMapSolved, setStarMapSolved] = useLocalStorage('cryptique_starmap_solved', false);
+  const [uvUnlocked, setUvUnlocked] = useLocalStorage('cryptique_uv_unlocked', false);
 
   const handleOpenSouvenir = (key) => {
     playMechanicalClick(isMuted);
@@ -111,7 +114,7 @@ export default function ScrapbookRoom({ onReturn, isMuted = false }) {
             </div>
 
             <div className="order-1 lg:order-2">
-              <UVPuzzle isMuted={isMuted} />
+              <UVPuzzle isMuted={isMuted} isUnlocked={uvUnlocked} onUnlock={() => setUvUnlocked(true)} />
             </div>
 
             <div className="order-3">
@@ -131,13 +134,20 @@ export default function ScrapbookRoom({ onReturn, isMuted = false }) {
                     className="w-40 sm:w-52 h-auto rounded opacity-90 group-hover:opacity-100"
                   />
                   <div className="text-[10px] font-mono text-center text-[#E2D4F0] mt-1 tracking-widest">
-                    CELESTIAL CHART 🔍
+                    CELESTIAL CHART {starMapSolved ? "✓" : "🔍"}
                   </div>
                 </div>
               </button>
             </div>
           </div>
 
+          <div role="status" className="max-w-md text-center bg-[#231812]/90 border border-[#8C6F56]/60 rounded-xl p-4 font-serif text-[#F4EBD9]">
+            <p className="text-xs text-[#D4AF37] uppercase tracking-widest">{Number(Boolean(starMapSolved)) + Number(Boolean(uvUnlocked))}/2 epilogue secrets discovered</p>
+            {starMapSolved && uvUnlocked && (
+              <><h2 className="text-lg mt-2">✦ Archive Complete ✦</h2>
+              <p className="text-sm italic mt-2">Arthur's constellation shines again, and Margaret's keepsake is safe. Their story lives on with you, Master Archivist.</p></>
+            )}
+          </div>
           <button
             type="button"
             onClick={onReturn}
@@ -152,6 +162,8 @@ export default function ScrapbookRoom({ onReturn, isMuted = false }) {
         isOpen={isStarMapOpen}
         onClose={() => setIsStarMapOpen(false)}
         isMuted={isMuted}
+        isSolved={starMapSolved}
+        onSolve={() => setStarMapSolved(true)}
       />
 
       {isAlbumOpen && (

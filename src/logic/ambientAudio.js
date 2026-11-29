@@ -182,3 +182,4 @@ export function playNightWind(volume = 0.5) {
 
 export function getCurrentAmbientTrack() {
     return activeTrack;
+}
